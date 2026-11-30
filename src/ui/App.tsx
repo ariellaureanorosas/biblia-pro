@@ -651,7 +651,10 @@ export function App() {
       <TypeToJump
         books={books}
         getVerses={(b, c) => cachedChapter(version, b.abbrev, c)}
-        onSelect={(b, c, v) => { void openChapter(b, c, [v]); }}
+        onSelect={(b, c, v) => {
+          void openChapter(b, c, [v]);
+          void showVerse({ favId: null, version, abbrev: b.abbrev, book: b.name, chapter: c, verse: v });
+        }}
       />
       <div className="vf-body">
         {/* Cabeçalho */}
