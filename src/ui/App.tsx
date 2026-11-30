@@ -166,6 +166,8 @@ export function App() {
   const [newTitle, setNewTitle] = useState('');
   const undoTimer = useRef<number>();
   const noticeTimer = useRef<number>();
+  /** Versículo selecionado pelo primeiro Enter na digitação direta, esperando o segundo Enter para projetar. */
+  const jumpPending = useRef<{ b: Book; c: number; verse: number } | null>(null);
 
   // Tamanho do painel (A− / A+): guardado nas configurações do plugin, então
   // volta igual ao reabrir o painel ou o app. O valor local responde na hora.
@@ -376,6 +378,33 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [live]);
 
+  // Segundo Enter na digitação direta: coloca o versículo selecionado no ar.
+  useEffect(() => {
+    const onKey = async (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el?.isContentEditable) return;
+      if (e.key === 'Enter' && jumpPending.current) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const { b, c, verse: verseNum } = jumpPending.current;
+        jumpPending.current = null;
+        try {
+          const vs = await cachedChapter(version, b.abbrev, c);
+          const v = vs.find((x) => x.verse === verseNum);
+          if (v) {
+            void showVerse({ favId: null, version, abbrev: b.abbrev, book: b.name, chapter: c, verse: v.verse });
+          }
+        } catch {
+          // sem versículo para projetar
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [version]);
+
   // Mantém o número no ar visível na faixa do rodapé.
   const stripRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -416,6 +445,7 @@ export function App() {
   // ── Navegação da Bíblia ─────────────────────────────────────────────────
   const openBook = (b: Book) => {
     // Como no app: escolher o livro já abre o capítulo 1.
+    jumpPending.current = null;
     void openChapter(b, 1);
   };
 
@@ -450,6 +480,7 @@ export function App() {
   const clearHistory = () => writeHistory([], 'Histórico limpo');
 
   const openChapter = async (b: Book, c: number, pick: number[] = [], ver = version) => {
+    jumpPending.current = null;
     setLoading(true);
     setError('');
     try {
@@ -653,7 +684,7 @@ export function App() {
         getVerses={(b, c) => cachedChapter(version, b.abbrev, c)}
         onSelect={(b, c, v) => {
           void openChapter(b, c, [v]);
-          void showVerse({ favId: null, version, abbrev: b.abbrev, book: b.name, chapter: c, verse: v });
+          jumpPending.current = { b, c, verse: v };
         }}
       />
       <div className="vf-body">
