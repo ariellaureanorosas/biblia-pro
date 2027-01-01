@@ -5,6 +5,17 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Adicionado
+
+- Testes do plano de saída (`appConfig`: tema bundle/salvo, fundo e camada
+  padrão), da escolha de colunas da grade (extraída do hook para função pura
+  `chooseGridColumns`) e do `Grip` redimensionável por teclado. Total:
+  23 → 34 testes.
+- Cobertura com limites mínimos exigidos no CI para a lógica pura da UI e
+  para os componentes testados.
+
 ## [1.0.1] — 2026-11-16
 
 Release de manutenção: alinha tag, pacote e notas e adiciona a base de

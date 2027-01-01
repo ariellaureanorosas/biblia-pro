@@ -8,6 +8,48 @@ interface GridColumnsOptions {
   minH?: number;
 }
 
+export interface GridSize {
+  count: number;
+  width: number;
+  height: number;
+  gap: number;
+  rowGap: number;
+  minW: number;
+  minH: number;
+}
+
+/**
+ * Núcleo puro da escolha de colunas: minimiza células vazias na última linha
+ * sem deixar a altura da célula abaixo do mínimo (overflow) e sem descer a
+ * ponto de virar "quase uma coluna" (no máximo uma linha a mais que o layout
+ * com o máximo de colunas). Empates mantêm o maior número de colunas.
+ */
+export function chooseGridColumns({ count, width, height, gap, rowGap, minW, minH }: GridSize): number {
+  const maxCols = Math.max(1, Math.min(count, Math.floor((width + gap) / (minW + gap))));
+  const maxRows = Math.ceil(count / maxCols) + 1;
+  let best = maxCols;
+  let bestOverflow = Infinity;
+  let bestEmpty = Infinity;
+
+  for (let c = maxCols; c >= 1; c--) {
+    const rows = Math.ceil(count / c);
+    if (rows > maxRows) break;
+    const empty = c * rows - count;
+    const cellH = (height - rowGap * (rows - 1)) / rows;
+    const overflow = Math.abs(Math.min(0, cellH - minH)); // 0 quando cabe
+
+    const better =
+      overflow < bestOverflow - 0.5 ||
+      (Math.abs(overflow - bestOverflow) <= 0.5 && empty < bestEmpty);
+    if (better) {
+      best = c;
+      bestOverflow = overflow;
+      bestEmpty = empty;
+    }
+  }
+  return best;
+}
+
 /**
  * Escolhe o número de colunas que deixa a última linha com o menor número de
  * células vazias possível (ex.: 66 livros → 11 colunas × 6 linhas cheias).
@@ -41,32 +83,7 @@ export function useGridColumns<T extends HTMLElement>(
         return;
       }
 
-      const maxCols = Math.max(1, Math.min(count, Math.floor((W + gap) / (minW + gap))));
-      // Nunca desce tanto assim de colunas a ponto de virar "quase uma coluna":
-      // permite no máximo uma linha a mais que o layout com o máximo de colunas.
-      const maxRows = Math.ceil(count / maxCols) + 1;
-      let best = maxCols;
-      let bestOverflow = Infinity;
-      let bestEmpty = Infinity;
-
-      for (let c = maxCols; c >= 1; c--) {
-        const rows = Math.ceil(count / c);
-        if (rows > maxRows) break;
-        const empty = c * rows - count;
-        const cellH = (H - rowGap * (rows - 1)) / rows;
-        const overflow = Math.abs(Math.min(0, cellH - minH)); // 0 quando cabe
-
-        // Descendo de maxCols, empates mantêm o maior número de colunas.
-        const better =
-          overflow < bestOverflow - 0.5 ||
-          (Math.abs(overflow - bestOverflow) <= 0.5 && empty < bestEmpty);
-        if (better) {
-          best = c;
-          bestOverflow = overflow;
-          bestEmpty = empty;
-        }
-      }
-
+      const best = chooseGridColumns({ count, width: W, height: H, gap, rowGap, minW, minH });
       setCols((cur) => (cur === best ? cur : best));
     };
 

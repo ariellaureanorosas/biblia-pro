@@ -17,5 +17,11 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/setupTests.ts'],
     include: ['src/**/*.component.test.{ts,tsx}'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text'],
+      include: ['src/ui/Resizer.tsx', 'src/ui/TypeToJump.tsx'],
+      thresholds: { lines: 35, statements: 35, branches: 25, functions: 30 },
+    },
   },
 });

@@ -35,11 +35,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Testes (unidade)
-        run: npm test
-
-      - name: Testes (componente)
-        run: npm run test:component
+      - name: Testes com cobertura (unidade e componente)
+        run: npm run test:coverage
 
       - name: Verificar tipos
         run: npm run typecheck
