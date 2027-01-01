@@ -15,6 +15,16 @@
   <sub>Um painel de Bíblia completo, com favoritos por pregação e projeção que herda tema, fundo e camada do app.</sub>
 </p>
 
+<p align="center">
+  <a href="#-por-que-a-bíblia-pro">Destaques</a> ·
+  <a href="#-capturas">Capturas</a> ·
+  <a href="#-instalação">Instalação</a> ·
+  <a href="#-como-usar">Como usar</a> ·
+  <a href="#-atalhos">Atalhos</a> ·
+  <a href="#-desenvolvimento">Desenvolvimento</a> ·
+  <a href="#-solução-de-problemas">Solução de problemas</a>
+</p>
+
 ---
 
 ## ✨ Por que a Bíblia PRO?
@@ -150,6 +160,7 @@ npm run dev     # build em watch (código + UI)
 npm run build   # build de produção
 npm run lint    # ESLint
 npm run test    # testes unitários (Vitest)
+npm run test:coverage # unitários + componentes, com cobertura exigida
 npm run typecheck
 npm run package # gera release/<nome>-<versão>.zip
 ```
@@ -160,6 +171,7 @@ npm run package # gera release/<nome>-<versão>.zip
 | `npm run build` | `dist/code.js` + `dist/ui/` |
 | `npm run lint` | ESLint em todo o projeto |
 | `npm run test` | Testes unitários com Vitest |
+| `npm run test:coverage` | Unitários + componentes com cobertura (gate do CI) |
 | `npm run typecheck` | Verificação de tipos com TypeScript |
 | `npm run package` | Build + pacote `release/<nome>-<versão>.zip` |
 
@@ -190,6 +202,17 @@ npm run package # gera release/<nome>-<versão>.zip
 > Os assets antigos são **preservados** entre builds (`emptyOutDir: false`) para que um painel aberto com `index.html` em cache não fique em branco.
 
 Mais detalhes em [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+
+### Qualidade
+
+- **34 testes** automatizados (unitários e de componente), com **cobertura
+  mínima exigida no CI** — o build falha se a cobertura regredir.
+- CI com lint, testes com cobertura, build e empacotamento a cada push e
+  pull request, mais análise de segurança com CodeQL e atualizações
+  automáticas via [Dependabot](.github/dependabot.yml).
+- Histórico de versões no [CHANGELOG.md](CHANGELOG.md); como contribuir em
+  [CONTRIBUTING.md](CONTRIBUTING.md) e relato de vulnerabilidades em
+  [SECURITY.md](SECURITY.md).
 
 ## 🧱 Arquitetura
 
