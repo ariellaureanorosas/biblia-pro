@@ -1,33 +1,21 @@
 <p align="center">
-  <img src="docs/screenshots/banner.png" alt="Bíblia PRO — a Bíblia do Spresenter, pronta para pregar" width="100%" />
+  <img src="docs/assets/readme-hero.svg" alt="biblia-pro" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/ariellaureanorosas/biblia-pro/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/biblia-pro/ci.yml?branch=main&style=flat-square&label=CI" /></a>
-  <a href="https://github.com/ariellaureanorosas/biblia-pro/releases"><img alt="Versão" src="https://img.shields.io/github/v/release/ariellaureanorosas/biblia-pro?style=flat-square&color=7c5cff&label=vers%C3%A3o" /></a>
-  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-22c55e?style=flat-square" /></a>
-  <a href="https://spresenter.com"><img alt="Spresenter 0.3.45+" src="https://img.shields.io/badge/Spresenter-0.3.45%2B-0ea5e9?style=flat-square" /></a>
-  <a href="CONTRIBUTING.md"><img alt="PRs bem-vindos" src="https://img.shields.io/badge/PRs-bem--vindos-f59e0b?style=flat-square" /></a>
+  <a href="https://github.com/ariellaureanorosas/biblia-pro/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/biblia-pro/ci.yml?branch=main&style=flat-square&label=CI" /></a> <a href="https://github.com/ariellaureanorosas/biblia-pro/releases"><img alt="Release" src="https://img.shields.io/github/v/release/ariellaureanorosas/biblia-pro?style=flat-square&label=release" /></a> <a href="LICENSE"><img alt="licen%C3%A7a" src="https://img.shields.io/badge/licen%C3%A7a-MIT-7c5cff?style=flat-square" /></a> <img alt="Spresenter" src="https://img.shields.io/badge/Spresenter-0.3.45%2B-0ea5e9?style=flat-square" />
 </p>
 
 <p align="center">
-  <b>Busque, favorite e projete versículos sem sair do Spresenter.</b><br />
-  <sub>Um painel de Bíblia completo, com favoritos por pregação e projeção que herda tema, fundo e camada do app.</sub>
+  <a href="#por-que-a-bíblia-pro">Por que</a> · <a href="#capturas">Capturas</a> · <a href="#instalação">Instalação</a> · <a href="#como-usar">Como usar</a> · <a href="#desenvolvimento">Desenvolvimento</a>
 </p>
 
-<p align="center">
-  <a href="#-por-que-a-bíblia-pro">Destaques</a> ·
-  <a href="#-capturas">Capturas</a> ·
-  <a href="#-instalação">Instalação</a> ·
-  <a href="#-como-usar">Como usar</a> ·
-  <a href="#-atalhos">Atalhos</a> ·
-  <a href="#-desenvolvimento">Desenvolvimento</a> ·
-  <a href="#-solução-de-problemas">Solução de problemas</a>
-</p>
+| **34**<br><sub>testes</sub> | **66**<br><sub>livros</sub> | **Favoritos**<br><sub>por pregação</sub> | **MIT**<br><sub>licença</sub> |
+| :---: | :---: | :---: | :---: |
 
 ---
 
-## ✨ Por que a Bíblia PRO?
+## Por que a Bíblia PRO?
 
 | Recurso | O que faz |
 | :-- | :-- |
@@ -38,7 +26,7 @@
 | **🎨 Herança automática** | Tema, fundo e camada lidos do Spresenter a cada projeção, inclusive durante o culto. |
 | **🪟 Painel que se adapta** | Seções redimensionáveis, barras de rolagem discretas e layout responsivo. |
 
-## 📸 Capturas
+## Capturas
 
 <p align="center">
   <img src="docs/screenshots/panel.png" alt="Painel da Bíblia PRO com João 3:16-17 marcado e favoritos por pregação" width="470" />
@@ -56,7 +44,7 @@
   <sub><b>Digitação direta</b> — digite com o painel em foco: as sugestões aparecem por cima, sem tirar o foco da projeção.</sub>
 </p>
 
-## 🚀 Instalação
+## Instalação
 
 ### Pelo pacote `.zip` (recomendado)
 
@@ -86,7 +74,7 @@ No Spresenter: **Configurações → Plugins → Load folder (dev)** e selecione
 | SDK de plugins | 0.3.45 |
 | Node.js (apenas para desenvolvimento) | 20 ou superior |
 
-## 📖 Como usar
+## Como usar
 
 ### 1. Crie a pregação
 Cada pregação é uma lista independente. Crie com **＋**, renomeie com **✎** e exclua com **🗑** — há **Desfazer** para os últimos segundos.
@@ -118,7 +106,7 @@ Clique no favorito: ele vai ao ar e os quadros inferiores abrem nele.
 - As alças também respondem às **setas do teclado** (Shift = passo fino).
 - Os tamanhos ficam salvos nas configurações do plugin.
 
-## ⌨️ Atalhos
+## Atalhos
 
 | Contexto | Tecla | Ação |
 | :-- | :-- | :-- |
@@ -133,7 +121,7 @@ Clique no favorito: ele vai ao ar e os quadros inferiores abrem nele.
 | Alças | **Duplo clique** | Restaura o tamanho padrão |
 | Renomear lista | **Enter** | Salva · **Esc** cancela |
 
-## 🎨 Tema, fundo e camada
+## Tema, fundo e camada
 
 A cada versículo, o plugin lê a **configuração atual do Spresenter** e projeta exatamente como o painel de Bíblia faria:
 
@@ -152,7 +140,7 @@ Detalhes em [`docs/THEMING.md`](docs/THEMING.md).
 
 </details>
 
-## 🛠️ Desenvolvimento
+## Desenvolvimento
 
 ```bash
 npm ci          # instala as dependências (SDK local em sdk/)
@@ -214,7 +202,7 @@ Mais detalhes em [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
   [CONTRIBUTING.md](CONTRIBUTING.md) e relato de vulnerabilidades em
   [SECURITY.md](SECURITY.md).
 
-## 🧱 Arquitetura
+## Arquitetura
 
 O Spresenter executa plugins em dois contextos isolados:
 
@@ -238,7 +226,7 @@ O Spresenter executa plugins em dois contextos isolados:
 
 Contratos e decisões em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## 🩺 Solução de problemas
+## Solução de problemas
 
 | Sintoma | Causa provável | Solução |
 | :-- | :-- | :-- |
@@ -248,7 +236,7 @@ Contratos e decisões em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 | Tema/fundo diferentes do app | Configuração alterada após salvar o favorito | O tema é lido a cada projeção; reprojete |
 | Versão da Bíblia não aparece | Bíblia não instalada no Spresenter | Instale em **Configurações → Bíblias** |
 
-## 🤝 Contribuindo
+## Contribuindo
 
 Contribuições são bem-vindas! Leia [`CONTRIBUTING.md`](CONTRIBUTING.md) e o [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) antes de abrir uma issue ou pull request.
 
@@ -258,7 +246,7 @@ Contribuições são bem-vindas! Leia [`CONTRIBUTING.md`](CONTRIBUTING.md) e o [
 
 Encontrou uma vulnerabilidade? Veja [`SECURITY.md`](SECURITY.md).
 
-## 🗺️ Versionamento
+## Versionamento
 
 O projeto segue [SemVer](https://semver.org/lang/pt-BR/):
 
@@ -268,7 +256,7 @@ O projeto segue [SemVer](https://semver.org/lang/pt-BR/):
 
 As notas de cada versão ficam em [`CHANGELOG.md`](CHANGELOG.md) e nas [Releases](https://github.com/ariellaureanorosas/biblia-pro/releases).
 
-## 📄 Licença
+## Licença
 
 Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE).
 
