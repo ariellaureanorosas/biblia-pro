@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-hero.svg" alt="biblia-pro" width="100%" />
+  <img src="docs/assets/readme-hero.png" alt="biblia-pro" width="100%" />
 </p>
 
 <p align="center">
@@ -13,6 +13,9 @@
 | **34**<br><sub>testes</sub> | **66**<br><sub>livros</sub> | **Favoritos**<br><sub>por pregação</sub> | **MIT**<br><sub>licença</sub> |
 | :---: | :---: | :---: | :---: |
 
+> [!TIP]
+> Com o painel em foco, digite `jo` `3` `16`: o versículo abre já marcado, pronto para projetar.
+
 ---
 
 ## Por que a Bíblia PRO?
@@ -25,6 +28,15 @@
 | **▶ Projeção com 1 clique** | Clique no favorito para ir ao ar. Use **← →** para percorrer o capítulo inteiro. |
 | **🎨 Herança automática** | Tema, fundo e camada lidos do Spresenter a cada projeção, inclusive durante o culto. |
 | **🪟 Painel que se adapta** | Seções redimensionáveis, barras de rolagem discretas e layout responsivo. |
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  A[Busca / favoritos] --> B[Painel Bíblia PRO]
+  B --> C[Tema, fundo e camada do Spresenter]
+  C --> D[Projeção ao vivo]
+```
 
 ## Capturas
 
